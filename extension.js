@@ -11,9 +11,14 @@ import Shell from 'gi://Shell';
 
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+// Time window (ms) to ignore subsequent windows from the same app
+// Handles splash screens, updaters, etc. that appear before main window
+const APP_DEBOUNCE_MS = 3000;
+
 export default class NewWorkspaceOnWindowExtension extends Extension {
     _windowCreatedId = null;
     _pendingWindows = new Set();
+    _recentApps = new Map();  // app ID -> timestamp of last workspace creation
 
     enable() {
         this._windowCreatedId = global.display.connect(
@@ -33,6 +38,7 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
             GLib.Source.remove(sourceId);
         }
         this._pendingWindows.clear();
+        this._recentApps.clear();
     }
 
     _onWindowCreated(_display, window) {
@@ -84,7 +90,18 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
             return;
         }
 
+        // Debounce: skip if this app recently created a workspace
+        // Handles apps with splash/updater windows (e.g., Discord, Electron apps)
+        const appId = app.get_id();
+        const now = GLib.get_monotonic_time() / 1000;  // Convert to ms
+        const lastTime = this._recentApps.get(appId);
+
+        if (lastTime && (now - lastTime) < APP_DEBOUNCE_MS) {
+            return;
+        }
+
         // All checks passed - create new workspace and move window
+        this._recentApps.set(appId, now);
         this._moveWindowToNewWorkspace(window);
     }
 
