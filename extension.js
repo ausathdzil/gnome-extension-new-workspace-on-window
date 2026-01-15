@@ -96,7 +96,7 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
         const now = GLib.get_monotonic_time() / 1000;  // Convert to ms
         const lastTime = this._recentApps.get(appId);
 
-        if (lastTime && (now - lastTime) < APP_DEBOUNCE_MS) {
+        if (lastTime !== undefined && (now - lastTime) < APP_DEBOUNCE_MS) {
             return;
         }
 
