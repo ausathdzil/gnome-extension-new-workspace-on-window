@@ -126,7 +126,11 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
 
         if (windowsOnWorkspace.length === 0) {
             // Workspace is empty, just focus the window here
-            windowWorkspace.activate(currentTime);
+            // Only switch workspace if window is on a different workspace
+            const activeWorkspace = workspaceManager.get_active_workspace();
+            if (windowWorkspace !== activeWorkspace) {
+                windowWorkspace.activate(currentTime);
+            }
             window.activate(currentTime);
             return;
         }
