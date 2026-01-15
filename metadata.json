@@ -2,7 +2,7 @@
     "uuid": "new-workspace-on-window@local",
     "name": "New Workspace on Window",
     "description": "Automatically creates a new workspace for each new application window and switches to it",
-    "shell-version": ["45", "46", "47", "48"],
+    "shell-version": ["45", "46", "47", "48", "49"],
     "version": 1,
     "url": ""
 }
