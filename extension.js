@@ -28,7 +28,10 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
             this._windowCreatedId = null;
         }
 
-        // Clean up any pending idle callbacks
+        // Remove all pending idle sources to prevent callbacks after disable
+        for (const sourceId of this._pendingWindows) {
+            GLib.Source.remove(sourceId);
+        }
         this._pendingWindows.clear();
     }
 
@@ -89,11 +92,17 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
         const workspaceManager = global.workspace_manager;
         const currentTime = global.get_current_time();
 
-        // Create a new workspace at the end
-        const newWorkspace = workspaceManager.append_new_workspace(
-            false,  // not temporary
-            currentTime
-        );
+        // append_new_workspace() returns void in GJS, so we must retrieve
+        // the workspace by index after creating it
+        const numWorkspaces = workspaceManager.get_n_workspaces();
+        workspaceManager.append_new_workspace(false, currentTime);
+
+        // Get the newly created workspace (it's at the end)
+        const newWorkspace = workspaceManager.get_workspace_by_index(numWorkspaces);
+
+        if (!newWorkspace) {
+            return;
+        }
 
         // Move the window to the new workspace
         window.change_workspace(newWorkspace);
