@@ -108,6 +108,21 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
     _moveWindowToNewWorkspace(window) {
         const workspaceManager = global.workspace_manager;
         const currentTime = global.get_current_time();
+        const activeWorkspace = workspaceManager.get_active_workspace();
+
+        // Check if current workspace is empty (no other windows)
+        // If so, just let the window stay here - no need to create a new workspace
+        const windowsOnActive = activeWorkspace.list_windows().filter(w => {
+            return w !== window &&
+                   w.get_window_type() === Meta.WindowType.NORMAL &&
+                   !w.is_skip_taskbar();
+        });
+
+        if (windowsOnActive.length === 0) {
+            // Current workspace is empty, just focus the window here
+            window.activate(currentTime);
+            return;
+        }
 
         // append_new_workspace() returns void in GJS, so we must retrieve
         // the workspace by index after creating it
