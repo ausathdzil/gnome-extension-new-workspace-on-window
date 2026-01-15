@@ -7,10 +7,10 @@ todos:
     status: completed
   - id: create-extension
     content: Create extension.js with ESM imports, window filtering, and workspace logic
-    status: in_progress
+    status: completed
   - id: document-install
     content: Provide clear installation and enable/disable instructions
-    status: pending
+    status: completed
 ---
 
 # New Workspace on Window GNOME Extension
