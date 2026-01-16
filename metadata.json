@@ -3,6 +3,6 @@
     "name": "New Workspace on Window",
     "description": "Automatically creates a new workspace for each new application window and switches to it",
     "shell-version": ["45", "46", "47", "48", "49"],
-    "version": 3,
+    "version": 4,
     "url": ""
 }
