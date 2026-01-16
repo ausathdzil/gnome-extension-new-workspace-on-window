@@ -11,7 +11,7 @@ A GNOME Shell extension that automatically creates a new workspace for each new 
 
 ## Requirements
 
-- GNOME Shell 45, 46, 47, or 48
+- GNOME Shell 45, 46, 47, 48, or 49
 
 ## Installation
 
@@ -71,6 +71,10 @@ gnome-extensions disable new-workspace-on-window@local
 ```bash
 rm -rf ~/.local/share/gnome-shell/extensions/new-workspace-on-window@local
 ```
+
+## Known Limitations
+
+- **Overview workspace indicator:** When pressing Super immediately after a new workspace is created, the overview may incorrectly focus the last (blank) workspace instead of the current one where your window is. **Workaround:** Use `Super + mouse wheel down` to navigate to the correct workspace, or click any workspace other than the blank one. After this, pressing Super will correctly show the current workspace.
 
 ## Debugging
 

@@ -153,9 +153,8 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
         // Activate the new workspace
         newWorkspace.activate(currentTime);
 
-        // Use timeout to let GNOME's workspace state fully settle
-        // idle_add isn't enough - the overview needs more time to sync
-        const sourceId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 300, () => {
+        // Defer window activation to let GNOME's workspace state settle
+        const sourceId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
             this._pendingWindows.delete(sourceId);
             if (window.get_compositor_private()) {
                 window.activate(global.get_current_time());
