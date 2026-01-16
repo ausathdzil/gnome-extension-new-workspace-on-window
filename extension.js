@@ -153,7 +153,13 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
         // Activate the new workspace
         newWorkspace.activate(currentTime);
 
-        // Ensure the window gets focus on the new workspace
-        window.activate(currentTime);
+        // Defer window activation to let GNOME's workspace state settle
+        // This prevents overview from showing the wrong workspace
+        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            if (window.get_compositor_private()) {
+                window.activate(global.get_current_time());
+            }
+            return GLib.SOURCE_REMOVE;
+        });
     }
 }
