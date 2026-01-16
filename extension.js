@@ -155,11 +155,13 @@ export default class NewWorkspaceOnWindowExtension extends Extension {
 
         // Defer window activation to let GNOME's workspace state settle
         // This prevents overview from showing the wrong workspace
-        GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+        const sourceId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._pendingWindows.delete(sourceId);
             if (window.get_compositor_private()) {
                 window.activate(global.get_current_time());
             }
             return GLib.SOURCE_REMOVE;
         });
+        this._pendingWindows.add(sourceId);
     }
 }
