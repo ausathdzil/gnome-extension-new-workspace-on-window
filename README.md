@@ -1,13 +1,13 @@
-# New Workspace on Window
+# Open in New Workspace
 
-A GNOME Shell extension that automatically creates a new workspace for each new application window and switches to it.
+A GNOME Shell extension that adds an "Open in New Workspace" option to app icon context menus.
 
 ## Features
 
-- Creates a new workspace when any application window opens
-- Moves the new window to that workspace
-- Switches focus to the new workspace
-- Works with app launches from dock, overview, or "New Window" actions
+- Adds a context menu option when right-clicking app icons
+- Works in the dash (favorites bar) and app grid (Show Applications view)
+- Creates a new workspace, switches to it, and launches the app there
+- Clean integration with GNOME Shell's native menu system
 
 ## Requirements
 
@@ -39,26 +39,19 @@ gnome-extensions enable new-workspace-on-window@local
 
 ## Usage
 
-Once enabled, the extension works automatically. Every new application window will:
+1. Right-click any app icon in the dash or app grid
+2. Select "Open in New Workspace" from the context menu
+3. A new workspace is created and the app launches there
 
-1. Trigger creation of a new workspace at the end
-2. Be moved to that workspace
-3. Receive focus on the new workspace
+### Where It Works
 
-### What Gets Moved
+- **Dash** (favorites bar at the bottom/side of overview)
+- **App Grid** (Show Applications view)
 
-- Normal application windows
-- New browser windows
-- New terminal windows
-- Any top-level app window
+### Limitations
 
-### What Gets Ignored
-
-- Dialogs and modal windows
-- Tooltips and popups
-- System menus
-- Transient/child windows
-- Windows without an associated application
+- Does not add menu options to third-party docks (Dash to Dock, Ubuntu Dock, etc.) - these have their own menu systems
+- Does not affect search results in the overview (they don't have native context menus)
 
 ## Disabling
 
@@ -71,10 +64,6 @@ gnome-extensions disable new-workspace-on-window@local
 ```bash
 rm -rf ~/.local/share/gnome-shell/extensions/new-workspace-on-window@local
 ```
-
-## Known Limitations
-
-- **Overview workspace indicator:** When pressing Super immediately after a new workspace is created, the overview may incorrectly focus the last (blank) workspace instead of the current one where your window is. **Workaround:** Use `Super + mouse wheel down` to navigate to the correct workspace, or click any workspace other than the blank one. After this, pressing Super will correctly show the current workspace.
 
 ## Debugging
 

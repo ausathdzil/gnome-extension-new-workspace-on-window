@@ -1,8 +1,8 @@
 {
     "uuid": "new-workspace-on-window@local",
-    "name": "New Workspace on Window",
-    "description": "Automatically creates a new workspace for each new application window and switches to it",
+    "name": "Open in New Workspace",
+    "description": "Adds an 'Open in New Workspace' option to app icon context menus in the dash and app grid",
     "shell-version": ["45", "46", "47", "48", "49"],
-    "version": 4,
+    "version": 5,
     "url": ""
 }
