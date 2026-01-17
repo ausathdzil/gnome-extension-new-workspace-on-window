@@ -1,7 +1,7 @@
 {
-    "uuid": "new-workspace-on-window@local",
+    "uuid": "open-in-new-workspace@local",
     "name": "Open in New Workspace",
-    "description": "Adds an 'Open in New Workspace' option to app icon context menus in the dash and app grid",
+    "description": "Adds an 'Open in New Workspace' option to app icon context menus in the dash, app grid, and search results",
     "shell-version": ["45", "46", "47", "48", "49"],
     "version": 5,
     "url": ""
