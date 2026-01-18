@@ -2,6 +2,8 @@
 
 A GNOME Shell extension that adds an "Open in New Workspace" option to app icon context menus.
 
+> **Disclaimer:** This repository is purely vibecoded.
+
 ## Features
 
 - Adds a context menu option when right-clicking app icons
